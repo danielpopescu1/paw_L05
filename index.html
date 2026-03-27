@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lab 5 - PAWeb</title>
+    <link href="https://cdn.lineicons.com/3.0/lineicons.css" rel="stylesheet" />
+
+    <style>
+      :root {
+        --red: #df4759;
+        --gray-3: #c1c3c5;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        gap: 20px;
+        background-color: #f9f9f9;
+      }
+
+      #action-update {
+        background-color: white;
+        color: blue;
+        border: 2px solid blue;
+        padding: 15px 32px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+      }
+
+      #action-update:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      #action-update:enabled:hover {
+        background-color: blue;
+        color: white;
+      }
+
+      #action-update:enabled:active {
+        background-color: blue;
+        border: 6px solid lightblue;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        transform: scale(0.98);
+      }
+
+      abbr {
+        padding-left: 0.3rem;
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--red);
+      }
+
+      #hero-level {
+        border: 1px solid var(--gray-3);
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        border-radius: 0.4rem;
+        appearance: none;
+        -webkit-appearance: none;
+        outline: 0;
+        height: 2.5rem;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        transition: all 0.15s;
+      }
+
+      #hero-level:focus-within {
+        border-color: blue;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      #hero-level input[type="radio"] {
+        height: 1.1rem;
+        width: 1.1rem;
+        margin-left: 1rem;
+        margin-right: 0.5rem;
+      }
+
+      #hero-level input[type="radio"]:first-of-type {
+        margin-left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="action-update" type="button">
+      <span class="lni lni-checkmark-circle"></span>
+      <span>Update</span>
+    </button>
+
+    <label for="hero-level">Level<abbr title="required">*</abbr></label>
+    <fieldset id="hero-level">
+      <input type="radio" id="hero-level-junior" name="level" value="Junior" />
+      <label for="hero-level-junior">jr.</label>
+      <input type="radio" id="hero-level-middle" name="level" value="Middle" />
+      <label for="hero-level-middle">mid.</label>
+      <input type="radio" id="hero-level-senior" name="level" value="Senior" />
+      <label for="hero-level-senior">snr.</label>
+    </fieldset>
+  </body>
+</html>
